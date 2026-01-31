@@ -1,0 +1,22 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: cs5305_ec1
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=SqlServer@12345
+      - MSSQL_PID=Developer
+      - MSSQL_TCP_PORT=1433
+    ports: 
+      - "1434:1433"
+    volumes:
+      - volume1:/var/opt/mssql/v1
+      - volume2:/var/opt/mssql/v2
+      - volume3:/var/opt/mssql/v3
+      - volume4:/var/opt/mssql/v4
+
+volumes:
+  volume1:
+  volume2:
+  volume3:
+  volume4:
